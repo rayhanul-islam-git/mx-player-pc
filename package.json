@@ -1,0 +1,53 @@
+{
+  "name": "mx-player-pc",
+  "version": "1.0.0",
+  "description": "MX Player for PC — Modern Desktop Video Player with MX Gestures, 200% Volume Boost, Subtitles, 10-Band EQ, and Universal FFmpeg Playback",
+  "main": "dist-electron/main.js",
+  "allowScripts": {
+    "0": "electron",
+    "1": "esbuild",
+    "2": "@tailwindcss/oxide",
+    "electron@35.7.5": true,
+    "esbuild@0.25.12": true
+  },
+  "scripts": {
+    "dev:vite": "vite",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:web": "vite build",
+    "build": "npm run build:electron && npm run build:web",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "dist:win": "npm run build && electron-builder --win"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  },
+  "build": {
+    "appId": "com.mxplayer.pc",
+    "productName": "MX Player PC",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

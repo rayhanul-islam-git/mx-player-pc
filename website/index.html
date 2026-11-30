@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MX Player PC — Modern Desktop Video Player for Windows</title>
+    <meta
+      name="description"
+      content="MX Player for PC: Smooth MX gesture controls, 200% software volume boost, 10-band equalizer, smart subtitles, and universal FFmpeg playback for Windows."
+    />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2329B6F6'/%3E%3Cstop offset='100%25' stop-color='%231565C0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cpolygon points='24,18 48,32 24,46' fill='%23fff'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem('mx-theme');
+        document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Ambient Background Glow -->
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <polygon points="7,4 20,12 7,20" />
+            </svg>
+          </span>
+          <span class="brand-text">MX <strong>Player</strong></span>
+          <span class="brand-pill">PC</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#demo">Web Player</a>
+          <a href="#shortcuts">Controls</a>
+          <a href="#download">Download</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to Night Mode" title="Toggle Day / Night Mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" hidden>
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+            </svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <span id="theme-label">Night</span>
+          </button>
+
+          <a href="./downloads/MX-Player-PC-Setup-1.0.0.exe" download class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            v1.0.0 · Windows 10 &amp; 11 (64-bit) · 100% Local &amp; Free
+          </div>
+
+          <h1 class="hero-title">
+            MX Player,<br />
+            <span class="gradient-text">Reimagined for PC.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            The iconic video experience you love — now built natively for Windows. Enjoy fluid gesture
+            controls, 200% software volume boost, 10-band equalizer, smart subtitles, and universal
+            FFmpeg playback for MKV, MP4, AVI, FLV, and more.
+          </p>
+
+          <div class="hero-actions">
+            <a href="./downloads/MX-Player-PC-Setup-1.0.0.exe" download class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download for Windows
+              <span class="btn-meta">84 MB · .exe</span>
+            </a>
+
+            <a href="#demo" class="btn btn-secondary btn-lg">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                <polygon points="6,4 20,12 6,20" />
+              </svg>
+              Try Web Player Demo
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>200%</strong>
+              <span>SW Volume Boost</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <strong>10-Band</strong>
+              <span>Audio Equalizer</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <strong>HW / SW</strong>
+              <span>FFmpeg Decoding</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <strong>0.25x–4x</strong>
+              <span>Playback Speed</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Live Web Player Demo -->
+      <section id="demo" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Live Preview</span>
+            <h2>Experience MX Gestures Right Here</h2>
+            <p>
+              Drop any local MP4 or WebM video below (stays 100% private in your browser) to test
+              brightness drag, 200% volume boost, seek scrub, screen lock, speed control, and subtitles.
+            </p>
+          </div>
+
+          <div class="window-shell">
+            <!-- Mock Desktop Window Titlebar -->
+            <div class="window-titlebar">
+              <div class="window-brand">
+                <span class="brand-icon sm">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+                    <polygon points="7,4 20,12 7,20" />
+                  </svg>
+                </span>
+                <span>MX Player PC — Interactive Web Preview</span>
+                <span id="demo-filename" class="window-file"></span>
+              </div>
+              <div class="window-controls" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+
+            <!-- Interactive Video Stage -->
+            <div id="mx-stage" class="player-stage">
+              <video id="mx-video" playsinline></video>
+
+              <!-- Empty Drop Prompt -->
+              <div id="mx-empty" class="player-empty">
+                <div class="empty-icon">
+                  <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                    <polygon points="7,4 20,12 7,20" />
+                  </svg>
+                </div>
+                <h3>Drop a Video File to Test MX Player</h3>
+                <p>
+                  Left-drag for Brightness · Right-drag for 200% Volume Boost · Horizontal drag to Seek
+                </p>
+                <div class="empty-actions">
+                  <label class="btn btn-primary btn-sm">
+                    Open Local Video
+                    <input id="video-input" type="file" accept="video/*" hidden />
+                  </label>
+                  <label class="btn btn-secondary btn-sm">
+                    Load Subtitle (.srt / .vtt)
+                    <input id="sub-input" type="file" accept=".srt,.vtt" hidden />
+                  </label>
+                </div>
+              </div>
+
+              <!-- Custom Subtitle Overlay -->
+              <div id="mx-subtitle" class="subtitle-box" hidden></div>
+
+              <!-- MX Gesture OSD -->
+              <div id="mx-osd" class="mx-osd" hidden>
+                <div id="mx-osd-title" class="mx-osd-title"></div>
+                <div id="mx-osd-bar-wrap" class="mx-osd-bar-wrap">
+                  <div id="mx-osd-bar" class="mx-osd-bar"></div>
+                </div>
+                <div id="mx-osd-sub" class="mx-osd-sub"></div>
+              </div>
+
+              <!-- Unlock Button -->
+              <button id="btn-unlock" class="unlock-pill" hidden>Unlock Screen</button>
+
+              <!-- Top HUD -->
+              <div id="hud-top" class="hud-top">
+                <div class="hud-group">
+                  <label class="hud-chip" title="Open Video">
+                    Open File
+                    <input id="video-input-2" type="file" accept="video/*" hidden />
+                  </label>
+                  <label class="hud-chip" title="Load Subtitle">
+                    + Subtitle
+                    <input id="sub-input-2" type="file" accept=".srt,.vtt" hidden />
+                  </label>
+                </div>
+                <div class="hud-group">
+                  <button id="btn-decoder" class="hud-chip accent" title="Decoder Mode">HW</button>
+                  <button id="btn-speed" class="hud-chip" title="Cycle Playback Speed">1.0x</button>
+                  <button id="btn-aspect" class="hud-chip" title="Cycle Aspect Ratio">Fit</button>
+                  <button id="btn-lock" class="hud-chip" title="Lock Screen (K)">Lock</button>
+                </div>
+              </div>
+
+              <!-- Bottom HUD -->
+              <div id="hud-bottom" class="hud-bottom">
+                <div class="seek-row">
+                  <span id="time-current" class="time-label">00:00</span>
+                  <input id="seek-slider" type="range" min="0" max="100" step="0.1" value="0" class="mx-range" />
+                  <span id="time-total" class="time-label">00:00</span>
+                </div>
+
+                <div class="controls-row">
+                  <div class="hud-group">
+                    <button id="btn-mute" class="icon-btn" title="Mute (M)">Vol</button>
+                    <input id="vol-slider" type="range" min="0" max="200" value="100" class="mx-range vol-range" />
+                    <span id="vol-label" class="vol-label">100%</span>
+                  </div>
+
+                  <div class="hud-group">
+                    <button id="btn-back10" class="icon-btn" title="-10s (J)">-10s</button>
+                    <button id="btn-play" class="play-btn" title="Play / Pause (Space)">
+                      <svg id="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <polygon points="7,4 20,12 7,20" />
+                      </svg>
+                      <svg id="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" hidden>
+                        <rect x="6" y="4" width="4" height="16" />
+                        <rect x="14" y="4" width="4" height="16" />
+                      </svg>
+                    </button>
+                    <button id="btn-fwd10" class="icon-btn" title="+10s (L)">+10s</button>
+                  </div>
+
+                  <div class="hud-group">
+                    <button id="btn-fs" class="icon-btn" title="Fullscreen (F)">Fullscreen</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Grid -->
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Built for Power Users</span>
+            <h2>Everything That Made MX Player Legendary</h2>
+            <p>Designed from the ground up for Windows desktops without ads, bloat, or telemetry.</p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+                </svg>
+              </div>
+              <h3>Signature MX Gestures</h3>
+              <p>
+                Drag vertically on the left for brightness, on the right for volume, horizontally to
+                scrub seek, double-click for ±10s ripples, and scroll with Ctrl to zoom up to 300%.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+              </div>
+              <h3>200% Volume Boost &amp; 10-Band EQ</h3>
+              <p>
+                Boost quiet movies up to 200% with Web Audio gain amplification and fine-tune audio
+                with 7 presets including Cinema, Bass Boost, Vocal, and Night Mode.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m10 9 5 3-5 3V9Z" />
+                </svg>
+              </div>
+              <h3>Universal FFmpeg Playback</h3>
+              <p>
+                Native HTTP Range streaming for MP4/WebM plus live FFmpeg remuxing for MKV, AVI, FLV,
+                WMV, MOV, and multi-audio tracks — with HW, HW+, and SW decoder switching.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <path d="M7 15h4m4 0h2M7 11h2m4 0h4" />
+                </svg>
+              </div>
+              <h3>Smart Subtitle Engine</h3>
+              <p>
+                Auto-detects local .SRT, .VTT, and .ASS files or extracts embedded MKV subtitles on
+                the fly. Adjust sync offset (±ms), font size, color, opacity, and position live.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <h3>Folder Library &amp; Auto-Resume</h3>
+              <p>
+                Scans your PC video folders with cached FFmpeg thumbnails, remembers exact playback
+                positions with MX blue progress bars, and supports Favorites and Recent history.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <h3>Complete Power Tools</h3>
+              <p>
+                Screen Lock (Kids Lock), A-B Repeat, Video Rotation &amp; Mirror, Sleep Timer,
+                Picture-in-Picture, Always-on-Top pin, Network Streams, and instant PNG screenshots.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shortcuts & Gestures -->
+      <section id="shortcuts" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Effortless Control</span>
+            <h2>Gestures &amp; Keyboard Shortcuts</h2>
+          </div>
+
+          <div class="two-col">
+            <div class="info-card">
+              <h3>Mouse &amp; Touch Gestures</h3>
+              <ul class="shortcut-list">
+                <li><span>Brightness (25%–150%)</span><kbd>Drag Left Side ↕</kbd></li>
+                <li><span>Volume Boost (0%–200%)</span><kbd>Drag Right Side ↕</kbd></li>
+                <li><span>Scrub Timeline Seek</span><kbd>Drag Horizontally ↔</kbd></li>
+                <li><span>Jump ±10 Seconds</span><kbd>Double-Click Left / Right</kbd></li>
+                <li><span>Toggle Fullscreen</span><kbd>Double-Click Center</kbd></li>
+                <li><span>Zoom (50%–300%)</span><kbd>Ctrl + Scroll Wheel</kbd></li>
+              </ul>
+            </div>
+
+            <div class="info-card">
+              <h3>Keyboard Shortcuts</h3>
+              <ul class="shortcut-list">
+                <li><span>Play / Pause</span><kbd>Space</kbd></li>
+                <li><span>Seek ±5s / ±10s</span><kbd>← →</kbd> / <kbd>J L</kbd></li>
+                <li><span>Volume (0–200%) / Mute</span><kbd>↑ ↓</kbd> / <kbd>M</kbd></li>
+                <li><span>Playback Speed (0.25x–4x)</span><kbd>[</kbd> / <kbd>]</kbd></li>
+                <li><span>Screen Lock / Aspect Ratio</span><kbd>K</kbd> / <kbd>Z</kbd></li>
+                <li><span>Subtitles / Screenshot / Fullscreen</span><kbd>C</kbd> / <kbd>S</kbd> / <kbd>F</kbd></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download Card -->
+      <section id="download" class="section">
+        <div class="container">
+          <div class="download-card">
+            <div class="download-left">
+              <span class="eyebrow">Ready to Install</span>
+              <h2>Download MX Player PC</h2>
+              <p>
+                Clean NSIS Windows installer. No bundled adware, no account required, and runs 100%
+                offline on your PC.
+              </p>
+              <div class="checksum-box">
+                <span class="checksum-label">SHA-256</span>
+                <code id="sha-text">77E6570107567AE5CAE767BE83A68D7E31FAC3008F48BC11E45A3BB239EF9164</code>
+                <button id="btn-copy-sha" class="copy-btn" type="button">Copy</button>
+              </div>
+            </div>
+
+            <div class="download-right">
+              <a href="./downloads/MX-Player-PC-Setup-1.0.0.exe" download class="btn btn-primary btn-lg full-width">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                MX Player PC Setup 1.0.0.exe
+              </a>
+              <div class="download-meta">
+                <span>Windows 10 / 11 (x64)</span>
+                <span>·</span>
+                <span>84.0 MB</span>
+                <span>·</span>
+                <span>v1.0.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="brand">
+          <span class="brand-icon sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+              <polygon points="7,4 20,12 7,20" />
+            </svg>
+          </span>
+          <span class="brand-text">MX <strong>Player PC</strong></span>
+        </div>
+        <p class="footer-note">Built with Electron, React, TypeScript &amp; FFmpeg.</p>
+      </div>
+    </footer>
+
+    <script src="./player.js"></script>
+  </body>
+</html>
