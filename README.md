@@ -47,9 +47,9 @@ It also includes a responsive **product website & interactive browser Web Player
 
 ```mermaid
 flowchart LR
-    UI["React + TypeScript Renderer (src/)"] <-->|ContextBridge IPC (window.mxApi)| Main["Electron Main Process (electron/main.ts)"]
-    UI -->|HTTP 206 Range / Fragmented MP4| Server["Local HTTP Media Server (127.0.0.1:port)"]
-    UI -->|MediaElementAudioSource| Audio["Web Audio Engine (10-Band EQ + 200% Gain)"]
+    UI["React + TypeScript Renderer (src/)"] <-->|"ContextBridge IPC: window.mxApi"| Main["Electron Main Process (electron/main.ts)"]
+    UI -->|"HTTP 206 Range / Fragmented MP4"| Server["Local HTTP Media Server (127.0.0.1:port)"]
+    UI -->|"MediaElementAudioSource"| Audio["Web Audio Engine (10-Band EQ + 200% Gain)"]
     Main --> Scanner["Media Scanner & FFprobe (electron/mediaScanner.ts)"]
     Main --> Store["JSON State Store (userData/mx-player-state.json)"]
     Server --> FFmpeg["FFmpeg Remux / Transcode & Thumbnail Cache"]
