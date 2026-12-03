@@ -18,6 +18,8 @@
     </script>
   </head>
   <body>
+    <!-- Dynamic 3D Interactive Canvas Background -->
+    <canvas id="mx-3d-canvas" class="bg-3d-canvas" aria-hidden="true"></canvas>
     <!-- Ambient Background Glow -->
     <div class="bg-glow" aria-hidden="true"></div>
 
@@ -104,7 +106,7 @@
             </a>
           </div>
 
-          <div class="hero-stats">
+          <div class="hero-stats" data-tilt data-tilt-max="6">
             <div class="stat">
               <strong>200%</strong>
               <span>SW Volume Boost</span>
@@ -123,6 +125,51 @@
             <div class="stat">
               <strong>0.25x–4x</strong>
               <span>Playback Speed</span>
+            </div>
+          </div>
+
+          <!-- 3D Floating MX Player Showcase -->
+          <div class="hero-3d-stage" aria-hidden="true">
+            <div class="hero-3d-card" data-tilt data-tilt-max="12">
+              <div class="hero-3d-screen">
+                <div class="hero-3d-topbar">
+                  <span class="h3d-dot"></span>
+                  <span class="h3d-title">Interstellar_4K_HDR.mkv</span>
+                  <span class="h3d-pill">HW+</span>
+                </div>
+                <div class="hero-3d-center">
+                  <div class="hero-3d-play-orb">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                      <polygon points="7,4 20,12 7,20" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="hero-3d-bar">
+                  <div class="hero-3d-progress"></div>
+                </div>
+              </div>
+
+              <!-- Floating Z-Depth Badges -->
+              <div class="float-badge float-left">
+                <span class="fb-dot cyan"></span>
+                <div>
+                  <strong>Brightness</strong>
+                  <span>85% · Left Swipe</span>
+                </div>
+              </div>
+
+              <div class="float-badge float-right">
+                <span class="fb-dot amber"></span>
+                <div>
+                  <strong>Volume 200%</strong>
+                  <span>SW Boost · 10-Band EQ</span>
+                </div>
+              </div>
+
+              <div class="float-badge float-bottom">
+                <span class="fb-dot blue"></span>
+                <span>MKV · MP4 · AVI · Subtitles .SRT / .ASS</span>
+              </div>
             </div>
           </div>
         </div>
@@ -448,5 +495,6 @@
     </footer>
 
     <script src="./player.js"></script>
+    <script src="./effects3d.js"></script>
   </body>
 </html>
