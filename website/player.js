@@ -48,86 +48,99 @@
   let aspectIdx = 0;
   const aspects = ['contain', 'cover', 'fill'];
   const aspectNames = ['Fit', 'Crop', 'Stretch'];
+  const YT_VIDEO_ID = 'LXb3EKWsInQ';
+  const YT_EMBED_URL = `https://www.youtube-nocookie.com/embed/${YT_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1&start=0&playsinline=1`;
+
   let decoderIdx = 0;
   const decoders = ['HW', 'HW+', 'SW'];
-  let cues = [
-    { start: 0.3, end: 3.4, text: 'Welcome to MX Player PC — Smooth HD Playback' },
-    { start: 3.6, end: 7.0, text: 'Drag Left Side Vertically for Brightness · Right Side for 200% Volume Boost' },
-    { start: 7.2, end: 10.6, text: 'Drag Horizontally to Scrub Seek · Click Speed / Aspect / Lock Anytime' },
-    { start: 10.8, end: 13.8, text: 'Drop your own MP4 / WebM or .SRT subtitle file to test locally!' },
-  ];
+  let cues = [];
   let osdTimer = null;
   let hudTimer = null;
 
-  filenameLabel.textContent = '· MX_Player_PC_Showcase_HD.mp4 (Built-in Demo)';
-
-  // Center play button on Demo player
+  const demoPoster = document.getElementById('demo-poster');
+  const demoYtSlot = document.getElementById('demo-yt-slot');
   const demoCenterPlay = document.getElementById('demo-center-play');
-  demoCenterPlay?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    emptyOverlay.style.display = 'none';
-    ensureAudioBoost();
-    applyVolume(volumePct);
-    video.play().catch(() => {});
-  });
 
-  // Hero 3D Interactive Click-to-Play Player
   const heroScreen = document.getElementById('hero-3d-screen');
-  const heroVideo = document.getElementById('hero-video');
-  const heroIconPlay = document.getElementById('hero-icon-play');
-  const heroIconPause = document.getElementById('hero-icon-pause');
-  const heroMuteBtn = document.getElementById('hero-mute-btn');
-  const heroHint = document.getElementById('hero-hint');
-  const heroProgress = document.getElementById('hero-3d-progress');
+  const heroPoster = document.getElementById('hero-poster');
+  const heroYtSlot = document.getElementById('hero-yt-slot');
+  const heroTopbar = document.getElementById('hero-topbar');
+  const heroCenter = document.getElementById('hero-center');
+  const heroFooter = document.getElementById('hero-footer');
 
-  if (heroScreen && heroVideo) {
-    function toggleHeroVideo() {
-      if (heroVideo.paused) {
-        if (!video.paused) video.pause();
-        heroVideo.play().catch(() => {});
-      } else {
-        heroVideo.pause();
-      }
-    }
+  filenameLabel.textContent = '· COSTA RICA IN 4K 60fps HDR (YouTube 4K)';
 
-    heroScreen.addEventListener('click', (e) => {
-      if (e.target.closest('#hero-mute-btn')) return;
-      toggleHeroVideo();
+  function makeYtIframe(title) {
+    const iframe = document.createElement('iframe');
+    iframe.src = YT_EMBED_URL;
+    iframe.title = title;
+    iframe.allow =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    return iframe;
+  }
+
+  function stopHeroYt() {
+    if (!heroYtSlot || heroYtSlot.hidden) return;
+    heroYtSlot.innerHTML = '';
+    heroYtSlot.hidden = true;
+    heroScreen?.classList.remove('is-yt-active');
+    if (heroPoster) heroPoster.hidden = false;
+    if (heroTopbar) heroTopbar.hidden = false;
+    if (heroCenter) heroCenter.hidden = false;
+    if (heroFooter) heroFooter.hidden = false;
+  }
+
+  function stopDemoYt() {
+    if (!demoYtSlot || demoYtSlot.hidden) return;
+    demoYtSlot.innerHTML = '';
+    demoYtSlot.hidden = true;
+  }
+
+  function startHeroYt() {
+    if (!heroYtSlot || !heroScreen) return;
+    stopDemoYt();
+    if (!video.paused) video.pause();
+    heroYtSlot.innerHTML = '';
+    heroYtSlot.appendChild(makeYtIframe('Costa Rica in 4K 60fps HDR — Hero Preview'));
+    heroYtSlot.hidden = false;
+    heroScreen.classList.add('is-yt-active');
+    if (heroPoster) heroPoster.hidden = true;
+    if (heroTopbar) heroTopbar.hidden = true;
+    if (heroCenter) heroCenter.hidden = true;
+    if (heroFooter) heroFooter.hidden = true;
+  }
+
+  function startDemoYt() {
+    if (!demoYtSlot) return;
+    stopHeroYt();
+    if (!video.paused) video.pause();
+    video.hidden = true;
+    if (demoPoster) demoPoster.hidden = true;
+    emptyOverlay.style.display = 'none';
+    hudBottom.classList.add('hud-hidden');
+    demoYtSlot.innerHTML = '';
+    demoYtSlot.appendChild(makeYtIframe('Costa Rica in 4K 60fps HDR — MX Demo'));
+    demoYtSlot.hidden = false;
+    filenameLabel.textContent = '· COSTA RICA IN 4K 60fps HDR (Playing 4K)';
+  }
+
+  if (heroScreen) {
+    heroScreen.addEventListener('click', () => {
+      if (heroYtSlot && heroYtSlot.hidden) startHeroYt();
     });
-
     heroScreen.addEventListener('keydown', (e) => {
-      if (e.key === ' ' || e.key === 'Enter') {
+      if ((e.key === ' ' || e.key === 'Enter') && heroYtSlot && heroYtSlot.hidden) {
         e.preventDefault();
-        toggleHeroVideo();
-      }
-    });
-
-    heroMuteBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      heroVideo.muted = !heroVideo.muted;
-      heroMuteBtn.textContent = heroVideo.muted ? 'Muted' : 'Sound On';
-    });
-
-    heroVideo.addEventListener('play', () => {
-      heroScreen.classList.add('is-playing');
-      if (heroIconPlay) heroIconPlay.hidden = true;
-      if (heroIconPause) heroIconPause.hidden = false;
-      if (heroHint) heroHint.textContent = 'Playing HD Preview · Click to Pause';
-    });
-
-    heroVideo.addEventListener('pause', () => {
-      heroScreen.classList.remove('is-playing');
-      if (heroIconPlay) heroIconPlay.hidden = false;
-      if (heroIconPause) heroIconPause.hidden = true;
-      if (heroHint) heroHint.textContent = 'Click to Play HD Preview';
-    });
-
-    heroVideo.addEventListener('timeupdate', () => {
-      if (heroProgress && heroVideo.duration > 0) {
-        heroProgress.style.width = `${(heroVideo.currentTime / heroVideo.duration) * 100}%`;
+        startHeroYt();
       }
     });
   }
+
+  demoCenterPlay?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    startDemoYt();
+  });
 
   function fmt(sec) {
     if (!Number.isFinite(sec) || sec < 0) return '00:00';
@@ -194,9 +207,14 @@
 
   function loadVideoFile(file) {
     if (!file) return;
+    stopHeroYt();
+    stopDemoYt();
+    if (demoPoster) demoPoster.hidden = true;
+    video.hidden = false;
+    hudBottom.classList.remove('hud-hidden');
     const url = URL.createObjectURL(file);
     video.src = url;
-    filenameLabel.textContent = `· ${file.name}`;
+    filenameLabel.textContent = `· ${file.name} (MX Gestures Active)`;
     emptyOverlay.style.display = 'none';
     ensureAudioBoost();
     applyVolume(volumePct);
@@ -288,11 +306,14 @@
   });
 
   function togglePlay() {
-    if (!video.src) return;
+    if (!video.src) {
+      startDemoYt();
+      return;
+    }
     emptyOverlay.style.display = 'none';
     ensureAudioBoost();
     if (video.paused) {
-      if (heroVideo && !heroVideo.paused) heroVideo.pause();
+      stopHeroYt();
       video.play().catch(() => {});
     } else {
       video.pause();
