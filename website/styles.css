@@ -958,19 +958,52 @@ kbd {
 
 .hero-3d-screen {
   position: relative;
-  height: 250px;
+  height: 290px;
   border-radius: 14px;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(41, 182, 246, 0.28), transparent 55%),
-    radial-gradient(circle at 75% 70%, rgba(30, 136, 229, 0.25), transparent 55%),
-    linear-gradient(135deg, #070b13, #0e1726);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #060a12;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 14px 16px;
   transform: translateZ(12px);
+  cursor: pointer;
+}
+
+.hero-3d-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-3d-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.52) 0%,
+    rgba(0, 0, 0, 0.12) 45%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.hero-3d-screen.is-playing::after {
+  opacity: 0.35;
+}
+
+.hero-3d-topbar,
+.hero-3d-center,
+.hero-3d-footer {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-3d-topbar {
@@ -991,18 +1024,29 @@ kbd {
 
 .h3d-title {
   font-weight: 600;
-  opacity: 0.9;
+  opacity: 0.95;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
 .h3d-pill {
-  margin-left: auto;
   font-size: 10.5px;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 3px 8px;
   border-radius: 6px;
-  background: rgba(41, 182, 246, 0.22);
+  background: rgba(15, 23, 42, 0.72);
   border: 1px solid rgba(41, 182, 246, 0.45);
   color: #7dd3fc;
+}
+
+.h3d-mute-btn {
+  margin-left: auto;
+  cursor: pointer;
+  color: #e2e8f0;
+  transition: background 0.15s ease;
+}
+
+.h3d-mute-btn:hover {
+  background: rgba(41, 182, 246, 0.28);
 }
 
 .hero-3d-center {
@@ -1015,6 +1059,8 @@ kbd {
   width: 68px;
   height: 68px;
   border-radius: 50%;
+  border: none;
+  cursor: pointer;
   background: linear-gradient(135deg, #29b6f6, #1565c0);
   color: #fff;
   display: flex;
@@ -1023,21 +1069,61 @@ kbd {
   box-shadow: 0 0 36px rgba(41, 182, 246, 0.65);
   transform: translateZ(26px);
   animation: mx-float-orb 3.6s ease-in-out infinite;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+.hero-3d-screen.is-playing .hero-3d-play-orb {
+  opacity: 0;
+}
+
+.hero-3d-screen.is-playing:hover .hero-3d-play-orb {
+  opacity: 0.92;
+}
+
+.hero-3d-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-3d-hint {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: left;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
 }
 
 .hero-3d-bar {
   height: 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.22);
   overflow: hidden;
 }
 
 .hero-3d-progress {
-  width: 62%;
+  width: 0%;
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #1e88e5, #29b6f6);
   box-shadow: 0 0 12px rgba(41, 182, 246, 0.8);
+  transition: width 0.12s linear;
+}
+
+.player-empty.player-ready {
+  background: radial-gradient(circle at center, rgba(7, 10, 15, 0.35), rgba(5, 7, 11, 0.72) 75%);
+  backdrop-filter: blur(2px);
+}
+
+.empty-play-btn {
+  border: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.empty-play-btn:hover {
+  transform: scale(1.08);
+  filter: brightness(1.1);
 }
 
 .float-badge {

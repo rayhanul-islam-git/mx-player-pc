@@ -129,23 +129,44 @@
           </div>
 
           <!-- 3D Floating MX Player Showcase -->
-          <div class="hero-3d-stage" aria-hidden="true">
-            <div class="hero-3d-card" data-tilt data-tilt-max="12">
-              <div class="hero-3d-screen">
+          <div class="hero-3d-stage">
+            <div class="hero-3d-card" data-tilt data-tilt-max="10">
+              <div id="hero-3d-screen" class="hero-3d-screen" role="button" tabindex="0" aria-label="Play or Pause MX Player Hero Demo">
+                <video
+                  id="hero-video"
+                  class="hero-3d-video"
+                  src="./media/mx-demo.mp4"
+                  playsinline
+                  loop
+                  preload="auto"
+                ></video>
+
                 <div class="hero-3d-topbar">
                   <span class="h3d-dot"></span>
-                  <span class="h3d-title">Interstellar_4K_HDR.mkv</span>
+                  <span class="h3d-title">MX_Player_PC_Showcase_HD.mp4</span>
+                  <button id="hero-mute-btn" class="h3d-pill h3d-mute-btn" type="button" title="Mute / Unmute">
+                    Sound On
+                  </button>
                   <span class="h3d-pill">HW+</span>
                 </div>
+
                 <div class="hero-3d-center">
-                  <div class="hero-3d-play-orb">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                  <button id="hero-play-btn" class="hero-3d-play-orb" type="button" aria-label="Play Demo Video">
+                    <svg id="hero-icon-play" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
                       <polygon points="7,4 20,12 7,20" />
                     </svg>
-                  </div>
+                    <svg id="hero-icon-pause" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" hidden>
+                      <rect x="6" y="4" width="4" height="16" />
+                      <rect x="14" y="4" width="4" height="16" />
+                    </svg>
+                  </button>
                 </div>
-                <div class="hero-3d-bar">
-                  <div class="hero-3d-progress"></div>
+
+                <div class="hero-3d-footer">
+                  <span id="hero-hint" class="hero-3d-hint">Click to Play HD Preview</span>
+                  <div class="hero-3d-bar">
+                    <div id="hero-3d-progress" class="hero-3d-progress"></div>
+                  </div>
                 </div>
               </div>
 
@@ -208,22 +229,22 @@
 
             <!-- Interactive Video Stage -->
             <div id="mx-stage" class="player-stage">
-              <video id="mx-video" playsinline></video>
+              <video id="mx-video" src="./media/mx-demo.mp4" playsinline loop preload="auto"></video>
 
-              <!-- Empty Drop Prompt -->
-              <div id="mx-empty" class="player-empty">
-                <div class="empty-icon">
+              <!-- Center Click-to-Play Overlay (disappears while playing) -->
+              <div id="mx-empty" class="player-empty player-ready">
+                <button id="demo-center-play" class="empty-icon empty-play-btn" type="button" aria-label="Play Demo Video">
                   <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
                     <polygon points="7,4 20,12 7,20" />
                   </svg>
-                </div>
-                <h3>Drop a Video File to Test MX Player</h3>
+                </button>
+                <h3>Click to Play MX Demo Video</h3>
                 <p>
                   Left-drag for Brightness · Right-drag for 200% Volume Boost · Horizontal drag to Seek
                 </p>
                 <div class="empty-actions">
                   <label class="btn btn-primary btn-sm">
-                    Open Local Video
+                    Open Your Own Video
                     <input id="video-input" type="file" accept="video/*" hidden />
                   </label>
                   <label class="btn btn-secondary btn-sm">

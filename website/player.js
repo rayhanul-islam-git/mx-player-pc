@@ -50,9 +50,84 @@
   const aspectNames = ['Fit', 'Crop', 'Stretch'];
   let decoderIdx = 0;
   const decoders = ['HW', 'HW+', 'SW'];
-  let cues = [];
+  let cues = [
+    { start: 0.3, end: 3.4, text: 'Welcome to MX Player PC — Smooth HD Playback' },
+    { start: 3.6, end: 7.0, text: 'Drag Left Side Vertically for Brightness · Right Side for 200% Volume Boost' },
+    { start: 7.2, end: 10.6, text: 'Drag Horizontally to Scrub Seek · Click Speed / Aspect / Lock Anytime' },
+    { start: 10.8, end: 13.8, text: 'Drop your own MP4 / WebM or .SRT subtitle file to test locally!' },
+  ];
   let osdTimer = null;
   let hudTimer = null;
+
+  filenameLabel.textContent = '· MX_Player_PC_Showcase_HD.mp4 (Built-in Demo)';
+
+  // Center play button on Demo player
+  const demoCenterPlay = document.getElementById('demo-center-play');
+  demoCenterPlay?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    emptyOverlay.style.display = 'none';
+    ensureAudioBoost();
+    applyVolume(volumePct);
+    video.play().catch(() => {});
+  });
+
+  // Hero 3D Interactive Click-to-Play Player
+  const heroScreen = document.getElementById('hero-3d-screen');
+  const heroVideo = document.getElementById('hero-video');
+  const heroIconPlay = document.getElementById('hero-icon-play');
+  const heroIconPause = document.getElementById('hero-icon-pause');
+  const heroMuteBtn = document.getElementById('hero-mute-btn');
+  const heroHint = document.getElementById('hero-hint');
+  const heroProgress = document.getElementById('hero-3d-progress');
+
+  if (heroScreen && heroVideo) {
+    function toggleHeroVideo() {
+      if (heroVideo.paused) {
+        if (!video.paused) video.pause();
+        heroVideo.play().catch(() => {});
+      } else {
+        heroVideo.pause();
+      }
+    }
+
+    heroScreen.addEventListener('click', (e) => {
+      if (e.target.closest('#hero-mute-btn')) return;
+      toggleHeroVideo();
+    });
+
+    heroScreen.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        toggleHeroVideo();
+      }
+    });
+
+    heroMuteBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      heroVideo.muted = !heroVideo.muted;
+      heroMuteBtn.textContent = heroVideo.muted ? 'Muted' : 'Sound On';
+    });
+
+    heroVideo.addEventListener('play', () => {
+      heroScreen.classList.add('is-playing');
+      if (heroIconPlay) heroIconPlay.hidden = true;
+      if (heroIconPause) heroIconPause.hidden = false;
+      if (heroHint) heroHint.textContent = 'Playing HD Preview · Click to Pause';
+    });
+
+    heroVideo.addEventListener('pause', () => {
+      heroScreen.classList.remove('is-playing');
+      if (heroIconPlay) heroIconPlay.hidden = false;
+      if (heroIconPause) heroIconPause.hidden = true;
+      if (heroHint) heroHint.textContent = 'Click to Play HD Preview';
+    });
+
+    heroVideo.addEventListener('timeupdate', () => {
+      if (heroProgress && heroVideo.duration > 0) {
+        heroProgress.style.width = `${(heroVideo.currentTime / heroVideo.duration) * 100}%`;
+      }
+    });
+  }
 
   function fmt(sec) {
     if (!Number.isFinite(sec) || sec < 0) return '00:00';
@@ -214,9 +289,14 @@
 
   function togglePlay() {
     if (!video.src) return;
+    emptyOverlay.style.display = 'none';
     ensureAudioBoost();
-    if (video.paused) video.play().catch(() => {});
-    else video.pause();
+    if (video.paused) {
+      if (heroVideo && !heroVideo.paused) heroVideo.pause();
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
   }
 
   btnPlay.addEventListener('click', (e) => {
